@@ -53,7 +53,7 @@ export default defineConfig({
         copyAssets()
         server.watcher.add('pages.json')
         server.watcher.on('change', (file) => {
-          if (file.endsWith('pages.json')) {
+          if (file === path.resolve('pages.json')) {
             copyAssets()
             server.ws.send({ type: 'full-reload' })
           }
