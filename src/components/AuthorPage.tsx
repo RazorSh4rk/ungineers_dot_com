@@ -37,18 +37,20 @@ export function AuthorPage({ author, projects, onNavigate }: AuthorPageProps) {
             const tilt = (h % 9) - 4
             const offset = (h >> 4) % 20 - 10
             return (
-              <button
+              <div
                 key={project.name}
-                onClick={() => project.pages[0] && onNavigate({ type: 'project', project, page: project.pages[0] })}
                 style={{ transform: `rotate(${tilt}deg) translateY(${offset}px)` }}
-                className="group relative block text-left bg-zinc-900 p-2 pb-1 shadow-lg shadow-black/60 cursor-pointer"
               >
+                <button
+                  onClick={() => project.pages[0] && onNavigate({ type: 'project', project })}
+                  className="relative block w-full text-left bg-zinc-900 p-2 pb-1 shadow-lg shadow-black/60 cursor-pointer transition-transform duration-200 hover:scale-105"
+                >
                 <img
                   src="/thumbtack.png"
                   alt=""
                   className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] z-10 pointer-events-none"
                 />
-                <div className="relative aspect-[3/2] overflow-hidden bg-muted transition-transform duration-200 group-hover:scale-105">
+                <div className="relative aspect-[3/2] overflow-hidden bg-muted">
                   <img
                     src={projectThumbnail(project)}
                     alt={project.name}
@@ -64,7 +66,8 @@ export function AuthorPage({ author, projects, onNavigate }: AuthorPageProps) {
                     {project.name}
                   </div>
                 </div>
-              </button>
+                </button>
+              </div>
             )
           })}
         </div>

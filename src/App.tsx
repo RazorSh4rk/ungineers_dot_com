@@ -31,6 +31,15 @@ function AppContent() {
         ? { type: 'author', author: params.author }
         : { type: 'about' }
     }
+    if (params.author && params.project && !params.page) {
+      const project = projects.find(
+        p => p.author.toLowerCase() === params.author?.toLowerCase() &&
+             p.name.toLowerCase() === params.project?.toLowerCase()
+      )
+      return project?.pages[0]
+        ? { type: 'project', project, page: project.pages[0] }
+        : { type: 'about' }
+    }
     if (!params.author || !params.project || !params.page) {
       return { type: 'about' }
     }
@@ -61,6 +70,8 @@ function AppContent() {
       const project = newPage.project.name.toLowerCase()
       const page = newPage.page.title.toLowerCase().replace(/\s+/g, '-')
       navigate(`/${author}/${project}/${page}`)
+    } else if (newPage.project) {
+      navigate(`/${newPage.project.author.toLowerCase()}/${newPage.project.name.toLowerCase()}`)
     }
   }
 
@@ -104,6 +115,7 @@ function App() {
       <Routes>
         <Route path="/" element={<AppContent />} />
         <Route path="/:author" element={<AppContent />} />
+        <Route path="/:author/:project" element={<AppContent />} />
         <Route path="/:author/:project/:page" element={<AppContent />} />
       </Routes>
     </BrowserRouter>
