@@ -49,8 +49,15 @@ export default defineConfig({
       buildStart() {
         copyAssets()
       },
-      configureServer() {
+      configureServer(server) {
         copyAssets()
+        server.watcher.add('pages.json')
+        server.watcher.on('change', (file) => {
+          if (file.endsWith('pages.json')) {
+            copyAssets()
+            server.ws.send({ type: 'full-reload' })
+          }
+        })
       }
     }
   ],

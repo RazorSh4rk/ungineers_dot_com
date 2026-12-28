@@ -12,6 +12,7 @@ export interface Project {
   description?: string
   repo: string
   author: string
+  thumbnail?: string
   pages: Page[]
 }
 
@@ -20,7 +21,8 @@ export interface PagesData {
 }
 
 export interface CurrentPage {
-  type: 'about' | 'project'
+  type: 'about' | 'project' | 'author'
   project?: Project
   page?: Page
+  author?: string
 }

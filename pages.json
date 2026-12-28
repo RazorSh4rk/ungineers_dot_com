@@ -4,6 +4,7 @@
             "name": "Rudy1",
             "icon": "washing-machine",
             "description": "Cheap DIY CoreXY printer",
+            "thumbnail": "https://github.com/RazorSh4rk/Rudy/blob/master/images/rudy1_hero.png",
             "repo": "https://github.com/RazorSh4rk/Rudy",
             "author": "razor",
             "pages": [
@@ -38,6 +39,7 @@
             "name": "Rudy2",
             "icon": "washing-machine",
             "description": "Cheap DIY scalable CoreXY printer",
+            "thumbnail": "https://github.com/RazorSh4rk/Rudy2/blob/master/renders/rudy2_hero.png",
             "repo": "https://github.com/RazorSh4rk/Rudy2",
             "author": "razor",
             "pages": [

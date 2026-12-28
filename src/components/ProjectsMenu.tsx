@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CaretRight, ArrowSquareOut } from '@phosphor-icons/react'
+import { CaretRight, ArrowSquareOut, UserCircle } from '@phosphor-icons/react'
 import type { Project, CurrentPage } from '../types'
 import { PhosphorIcon } from './PhosphorIcon'
 
@@ -41,16 +41,25 @@ export function ProjectsMenu({ projects, currentPage, onNavigate }: ProjectsMenu
     <div className="absolute right-0 top-full mt-2 bg-background border border-border rounded-md min-w-64 max-h-[calc(100vh-7rem)] overflow-y-auto">
       {Object.entries(projectsByAuthor).map(([author, authorProjects]) => (
         <div key={author}>
-          <button
-            onClick={() => toggleAuthor(author)}
-            className="w-full px-4 py-2 text-left hover:bg-muted flex items-center gap-2 text-muted-foreground"
-          >
-            <CaretRight
-              size={14}
-              className={`transition-transform ${expandedAuthors.has(author) ? 'rotate-90' : ''}`}
-            />
-            {author}
-          </button>
+          <div className="flex items-center">
+            <button
+              onClick={() => toggleAuthor(author)}
+              className="flex-1 px-4 py-2 text-left hover:bg-muted flex items-center gap-2 text-muted-foreground"
+            >
+              <CaretRight
+                size={14}
+                className={`transition-transform ${expandedAuthors.has(author) ? 'rotate-90' : ''}`}
+              />
+              {author}
+            </button>
+            <button
+              onClick={() => onNavigate({ type: 'author', author })}
+              className="px-2 py-2 hover:bg-muted text-muted-foreground hover:text-foreground"
+              title={`${author}'s projects`}
+            >
+              <UserCircle size={16} weight="bold" />
+            </button>
+          </div>
 
           {expandedAuthors.has(author) && (
             <div className="pl-4">

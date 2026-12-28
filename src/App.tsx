@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useNavigate, useParams } from 'react-rout
 import { Header } from './components/Header'
 import { AboutPage } from './components/AboutPage'
 import { ContentArea } from './components/ContentArea'
+import { AuthorPage } from './components/AuthorPage'
 import type { PagesData, CurrentPage, Project } from './types'
 
 function AppContent() {
@@ -25,6 +26,11 @@ function AppContent() {
   }, [])
 
   const getCurrentPage = (): CurrentPage => {
+    if (params.author && !params.project && !params.page) {
+      return projects.some(p => p.author.toLowerCase() === params.author?.toLowerCase())
+        ? { type: 'author', author: params.author }
+        : { type: 'about' }
+    }
     if (!params.author || !params.project || !params.page) {
       return { type: 'about' }
     }
@@ -48,6 +54,8 @@ function AppContent() {
   const handleNavigate = (newPage: CurrentPage) => {
     if (newPage.type === 'about') {
       navigate('/')
+    } else if (newPage.type === 'author' && newPage.author) {
+      navigate(`/${newPage.author.toLowerCase()}`)
     } else if (newPage.project && newPage.page) {
       const author = newPage.project.author.toLowerCase()
       const project = newPage.project.name.toLowerCase()
@@ -76,6 +84,12 @@ function AppContent() {
       <main className="flex-1 flex overflow-hidden">
         {currentPage.type === 'about' ? (
           <AboutPage />
+        ) : currentPage.type === 'author' && currentPage.author ? (
+          <AuthorPage
+            author={currentPage.author}
+            projects={projects.filter(p => p.author.toLowerCase() === currentPage.author?.toLowerCase())}
+            onNavigate={handleNavigate}
+          />
         ) : currentPage.project && currentPage.page ? (
           <ContentArea page={currentPage.page} />
         ) : null}
@@ -89,6 +103,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<AppContent />} />
+        <Route path="/:author" element={<AppContent />} />
         <Route path="/:author/:project/:page" element={<AppContent />} />
       </Routes>
     </BrowserRouter>

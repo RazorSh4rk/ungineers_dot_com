@@ -4,6 +4,7 @@
             "name": "Rudy1",
             "icon": "washing-machine",
             "description": "Cheap DIY CoreXY printer",
+            "thumbnail": "https://github.com/RazorSh4rk/Rudy/blob/master/images/rudy1_hero.png",
             "repo": "https://github.com/RazorSh4rk/Rudy",
             "author": "razor",
             "pages": [
@@ -38,6 +39,7 @@
             "name": "Rudy2",
             "icon": "washing-machine",
             "description": "Cheap DIY scalable CoreXY printer",
+            "thumbnail": "https://github.com/RazorSh4rk/Rudy2/blob/master/renders/rudy2_hero.png",
             "repo": "https://github.com/RazorSh4rk/Rudy2",
             "author": "razor",
             "pages": [
@@ -117,6 +119,25 @@
                     "title": "readme",
                     "url": "https://raw.githubusercontent.com/typewatch/typewatch.github.io/refs/heads/main/assets/ungineersdotcomfiles/driver40/readme.md",
                     "icon": "books"
+                }
+            ]
+        },
+        {
+            "name": "ProStep",
+            "icon": "cube",
+            "description": "A simple, fully offline STL to STEP converter designed for local use. Beta V3 — currently under active development and may still contain bugs.",
+            "repo": "https://github.com/Katzenbastler/prostep",
+            "author": "Katzenbastler",
+            "pages": [
+                {
+                    "title": "index",
+                    "url": "https://raw.githubusercontent.com/Katzenbastler/prostep/refs/heads/main/README.md",
+                    "icon": "book-open"
+                },
+                {
+                    "title": "download v3 beta and raw ressources",
+                    "url": "https://github.com/Katzenbastler/prostep/releases/tag/main",
+                    "icon": "download"
                 }
             ]
         }

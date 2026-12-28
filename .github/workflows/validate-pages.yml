@@ -49,6 +49,8 @@ jobs:
               if (!project.name)   errors.push(`${prefix}: missing "name"`)
               if (!project.repo)   errors.push(`${prefix}: missing "repo"`)
               if (!project.author) errors.push(`${prefix}: missing "author"`)
+              if (project.thumbnail !== undefined && typeof project.thumbnail !== 'string')
+                errors.push(`${prefix}: "thumbnail" must be a string`)
 
               if (!project.pages || !Array.isArray(project.pages)) {
                 errors.push(`${prefix}: missing or invalid "pages" array`)
